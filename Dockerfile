@@ -2,8 +2,8 @@
 # no shell, no libc, no third-party code in the trust path.
 # Builder tracks the newest Go major: only the two most recent majors
 # get security fixes, so this must not linger on an aged-out version.
-# golang:1.26.10, pinned by digest, resolved 2026-10-26 for the 2026-11 Go security release, GO-2026-6859
-FROM golang:1.26.11@sha256:6327cb290853a5d13091c436b88259b4f35ff70e49b1f8d9e5d1dd1757e9c6ba AS build
+# golang:1.26.12, pinned by digest, resolved 2026-12-12 for the 2026-12 Go security release, GO-2026-7049/7051/7052 in net/http
+FROM golang:1.26.12@sha256:18ca4da30c300da23df0aa5a8e4c2bd2d1bffdebdd157069347b9460a121273a AS build
 WORKDIR /src
 COPY . .
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /powerwall_prometheus_exporter .
